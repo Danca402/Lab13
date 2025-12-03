@@ -56,6 +56,36 @@ BTree *insert(BTree *root, int value) {
     return root;
 }
 
+void traverseWrite(BTree* root){
+    if(root==NULL) return;
+    traverseWrite(root->left);
+    printf("%d ",root->value);
+    traverseWrite(root->right);
+}
+
+void Delete(BTree* root){
+    if(root==NULL) return;
+    Delete(root->left);
+    Delete(root->right);
+    free(root);
+}
+
+int NumberOfNodes(BTree* root){
+    if(root==NULL) return 0;
+    return 1+NumberOfNodes(root->left)+NumberOfNodes(root->right);
+}   
+
+int SumOfNodes(BTree* root){
+    if(root==NULL) return 0;
+    return root->value+ SumOfNodes(root->left) + SumOfNodes(root->right);
+}
+
+BTree* search(BTree*root, int wanted){
+    if(root == NULL) return NULL;
+    if(root->value==wanted) return root;
+    else if(root->value>wanted) search(root->left, wanted);
+    else search(root->right, wanted);
+}
 
 int main(void) {
     int sample[] = {15, 96, 34, 12, 14, 56, 21, 11, 10, 9, 78, 43, 0};
@@ -65,6 +95,23 @@ int main(void) {
         root = insert(root, sample[i]);
 
     /* Call your functions here! */
+    traverseWrite(root);
+    int nodes=0;
+    nodes = NumberOfNodes(root);
+    printf("\nNumber of Nodes: %d\n",nodes);
+    
+    int sum=0;
+    sum=SumOfNodes(root);
+    printf("Sum of Nodes: %d\n",sum);
 
+    int wanted;
+    printf("What are you looking for? ");
+    scanf("%d",&wanted);
+    BTree* pwanted=search(root,wanted);
+    if(pwanted==NULL) printf("3It is NOT in the tree!\n");
+    else printf("It is in the tree BOI %p",*pwanted);
+
+
+    Delete(root);
     return 0;
 }
